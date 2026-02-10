@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín 💖</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: Arial, sans-serif;
+
+    /* FOTO DE FONDO */
+    background-image: url("foto.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.contenedor{
+    text-align:center;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(6px);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.botones{
+    margin-top:20px;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    font-size:16px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.si{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no{
+    background:#999;
+    color:white;
+}
+
+#respuesta{
+    margin-top:25px;
+    font-size:20px;
+    color:#ff4d6d;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>💕 ¿Quieres ser mi San Valentín? 💕</h1>
+
+<div class="botones">
+<button class="si" id="siBtn" onclick="acepto()">Sí 💕</button>
+<button class="no" id="noBtn">No 😢</button>
+</div>
+
+<p id="respuesta"></p>
+
+</div>
+
+<script>
+
+let noSize = 1;
+let siSize = 1;
+
+function acepto(){
+document.getElementById("respuesta").innerHTML = " 💕 El Mejor San Valentín 💕";
+}
+
+const noBtn = document.getElementById("noBtn");
+const siBtn = document.getElementById("siBtn");
+
+noBtn.addEventListener("click", () => {
+
+noSize -= 0.2;
+siSize += 0.2;
+
+if(noSize < 0.3){
+    noSize = 0.3;
+}
+
+noBtn.style.transform = `scale(${noSize})`;
+siBtn.style.transform = `scale(${siSize})`;
+
+});
+
+</script>
+
+</body>
+
+
+
+</html>
